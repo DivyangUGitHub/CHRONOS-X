@@ -1,0 +1,15 @@
+# JANUS thresholds. Detector limits are calibrated on each champion's own stable history; the values
+# here bound that calibration and the actions that may follow.
+reference_days: 56        # reference window for input distributions and threshold calibration
+current_days: 28          # window compared with the reference
+sample_floor: 14          # matured losses needed before any detector may fire
+page_hinkley:
+  delta: 0.05             # tolerated upward drift, in units of the scaled loss
+  false_alarm: 0.01       # target probability of any alarm over the calibration horizon
+adwin_delta: 0.002
+psi_threshold: 0.25
+coverage_floor: 0.6       # observed coverage of the nominal 80% interval over current_days
+persistence_days: 3       # consecutive alarm days before DEGRADED
+cooldown_days: 14         # no new drift-triggered training inside this window
+max_retrains: 6           # per tenant and simulation run
+missing_share_pause: 0.4  # quality gate: pause adaptation when more labels than this are missing
