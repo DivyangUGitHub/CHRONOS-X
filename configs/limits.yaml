@@ -1,0 +1,17 @@
+# Default per-tenant limits. A tenant administrator may lower or raise values up to `ceiling`.
+defaults:
+  active_jobs: 8            # queued + running + interrupted
+  requests_per_minute: 600  # per signed-in identity
+  sign_ins_per_minute: 20   # per client address
+  export_rows: 50000
+  retention_days: 365       # raw files, ended sessions and used exports
+  scenario_paths: 400
+  max_horizon_days: 90
+ceiling:
+  active_jobs: 50
+  requests_per_minute: 3000
+  sign_ins_per_minute: 60
+  export_rows: 500000
+  retention_days: 3650
+  scenario_paths: 2000
+  max_horizon_days: 90
