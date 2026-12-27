@@ -1,0 +1,8 @@
+# Local profile (§3): two tenants, 12 hotels each, 1,460 days. All data is SYNTHETIC.
+profile: local
+seed: 42
+days: 1460
+start: 2022-01-03
+sim_start_day: 1279
+processes: 4              # one series per process, one BLAS thread each
+costs: {shortage: 600, excess: 250}
