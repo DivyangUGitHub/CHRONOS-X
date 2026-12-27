@@ -1,0 +1,8 @@
+# Bash scripts run in Linux containers and in Git Bash: keep LF on every system.
+* text=auto eol=lf
+*.png binary
+*.gif binary
+*.mp4 binary
+uv.lock linguist-generated
+apps/web/package-lock.json linguist-generated
+contracts/openapi.json linguist-generated
