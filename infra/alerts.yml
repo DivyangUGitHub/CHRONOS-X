@@ -1,0 +1,25 @@
+groups:
+  - name: chronos
+    rules:
+      - alert: ServiceDown
+        expr: up == 0
+        for: 2m
+        annotations: { summary: "{{ $labels.job }} is not answering; see docs/RUNBOOK.md" }
+      - alert: JobsFailing
+        expr: sum(increase(chronos_jobs_total{state="FAILED"}[30m])) > 2
+        annotations: { summary: "More than two jobs failed in 30 minutes" }
+      - alert: JobsWaiting
+        expr: histogram_quantile(0.9, sum(rate(chronos_job_wait_seconds_bucket[15m])) by (le)) > 300
+        for: 10m
+        annotations: { summary: "Jobs wait over five minutes for a worker" }
+      - alert: ApiSlow
+        expr: histogram_quantile(0.95, sum(rate(chronos_request_seconds_bucket[10m])) by (le)) > 2
+        for: 10m
+        annotations: { summary: "95th percentile latency is above two seconds" }
+      - alert: ManyRefusals
+        expr: sum(increase(chronos_denied_total{code=~"unauthenticated|forbidden|csrf"}[10m])) > 100
+        annotations: { summary: "Unusual number of refused requests" }
+      - alert: StreamLag
+        expr: sum(chronos_stream_lag_messages) > 5000
+        for: 10m
+        annotations: { summary: "The stream consumer is falling behind" }
