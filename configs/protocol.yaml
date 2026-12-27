@@ -1,0 +1,34 @@
+# Evaluation protocol for the SYNTHETIC benchmark. Its digest is stored with every result, and every
+# look at the final evaluation period is appended to docs/benchmarks/holdout_log.jsonl.
+version: 1
+horizons: [7, 30, 90]
+final_evaluation_days: 180
+validation: {origins: 4, step_days: 28}    # chooses the model; labels end before calibration starts
+calibration: {origins: 8, step_days: 7}    # interval calibration only; labels end before the holdout
+holdout_step_days: 7
+tracks:
+  fixed: parameters frozen at the start of the final period; only the visible history moves
+  adaptive: refit every 28 days on what was visible then
+adaptive_refit_days: 28
+adaptive_horizons: [7]                     # compute budget: refits only where labels mature quickly
+# One representative per family: the three gradient-boosting libraries share features and loss.
+models: [seasonal_naive, ets, lightgbm, random_forest]
+ensemble: ensemble_weighted                # weights from validation rows only
+neural: {models: [lstm], series_per_tenant: 2, horizon: 7}
+hyperparameter_trials: 0                   # defaults were fixed in code before this protocol
+primary_metric: weighted interval score divided by the seasonal-naive error of the training window
+selection: lowest mean primary metric on validation, seasonal_naive included
+interval: moving-block bootstrap over origins, all series of an origin kept together
+bootstrap_samples: 2000
+min_independent_blocks: 5                  # below this a comparison is reported as insufficient
+decisions:
+  leads: [1, 4]
+  shortage: 600                            # illustrative minor currency units
+  excess: 250
+  capacity_share: 0.95                     # shared kitchen: share of the fixed rule's mean total
+drift:
+  model: lightgbm
+  neural: lstm
+  past_regime_days: 56                     # withheld from every training set, used to measure forgetting
+  recovery_factor: 1.1
+  recovery_window: 14
