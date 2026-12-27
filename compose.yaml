@@ -1,0 +1,82 @@
+name: chronos-x
+
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: chronos
+      POSTGRES_USER: chronos_owner
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?run scripts/setup first to create .env}
+    ports:
+      - "127.0.0.1:${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U chronos_owner -d chronos"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+    mem_limit: 512m
+    cpus: 2
+
+  # docker compose --profile streaming up -d
+  redpanda:
+    profiles: [streaming]
+    image: redpandadata/redpanda:v25.2.7
+    command:
+      - redpanda
+      - start
+      - --mode=dev-container
+      - --smp=1
+      - --memory=512M
+      - --kafka-addr=PLAINTEXT://0.0.0.0:19092
+      - --advertise-kafka-addr=PLAINTEXT://127.0.0.1:19092
+    ports:
+      - "127.0.0.1:19092:19092"
+    volumes:
+      - redpanda:/var/lib/redpanda/data
+    healthcheck:
+      test: ["CMD-SHELL", "rpk cluster health -X brokers=127.0.0.1:19092 --exit-when-healthy --watch=false | grep -q 'Healthy:.*true'"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    mem_limit: 768m
+    cpus: 1
+
+  # docker compose --profile observability up -d   (Grafana http://127.0.0.1:3001)
+  prometheus:
+    profiles: [observability]
+    image: prom/prometheus:v3.7.3
+    command: ["--config.file=/etc/prometheus/prometheus.yml", "--storage.tsdb.retention.time=7d"]
+    volumes:
+      - ./infra/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - ./infra/alerts.yml:/etc/prometheus/alerts.yml:ro
+      - ./data/metrics_token:/etc/prometheus/metrics_token:ro
+    extra_hosts: ["host.docker.internal:host-gateway"]
+    ports: ["127.0.0.1:9090:9090"]
+    mem_limit: 256m
+  grafana:
+    profiles: [observability]
+    image: grafana/grafana:12.3.1
+    environment:  # read-only and loopback-only; no login exists to protect
+      GF_AUTH_ANONYMOUS_ENABLED: "true"
+      GF_AUTH_ANONYMOUS_ORG_ROLE: Viewer
+      GF_AUTH_DISABLE_LOGIN_FORM: "true"
+      GF_SECURITY_DISABLE_INITIAL_ADMIN_CREATION: "true"
+      GF_ANALYTICS_REPORTING_ENABLED: "false"
+      GF_ANALYTICS_CHECK_FOR_UPDATES: "false"
+      GF_ANALYTICS_CHECK_FOR_PLUGIN_UPDATES: "false"
+    volumes:
+      - ./infra/grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./infra/grafana/chronos.json:/var/lib/grafana/dashboards/chronos.json:ro
+    ports: ["127.0.0.1:3001:3000"]
+    mem_limit: 384m
+  jaeger:  # traces; set CHRONOS_OTEL_ENDPOINT=http://127.0.0.1:4318
+    profiles: [observability]
+    image: jaegertracing/jaeger:2.13.0
+    ports: ["127.0.0.1:16686:16686", "127.0.0.1:4318:4318"]
+    mem_limit: 256m
+
+volumes:
+  pgdata:
+  redpanda:
