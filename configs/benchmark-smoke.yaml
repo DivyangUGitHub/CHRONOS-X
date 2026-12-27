@@ -1,0 +1,13 @@
+# A wiring check for the benchmark on a different seed, so the local holdout is never touched by it.
+profile: benchmark-smoke
+seed: 7
+days: 700
+start: 2023-01-02
+processes: 2
+hotels: 3
+protocol:
+  horizons: [7]
+  final_evaluation_days: 180
+  models: [seasonal_naive, lightgbm]
+  neural: {models: [lstm], series_per_tenant: 1, horizon: 7}
+costs: {shortage: 600, excess: 250}
