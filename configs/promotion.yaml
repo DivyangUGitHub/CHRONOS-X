@@ -1,0 +1,11 @@
+# Evidence rules for promoting a challenger. The digest of this file is bound into every approval.
+primary_metric: scaled weighted interval score, paired by series and day
+shadow_days: 28
+min_pairs: 45
+block_days: 7
+bootstrap_samples: 2000
+min_improvement: 0.02     # relative improvement needed on the primary metric
+coverage_floor: 0.65      # observed coverage of the nominal 80% interval during shadow
+max_segment_regression: 0.15   # worst allowed relative loss increase for any single series
+max_fit_seconds: 300
+approval_ttl_hours: 24
