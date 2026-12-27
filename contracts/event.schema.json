@@ -1,0 +1,70 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "Demand revision event",
+ "type": "object",
+ "properties": {
+  "event_id": {
+   "type": "string",
+   "minLength": 1,
+   "description": "unique per source; a repeat with another body is quarantined"
+  },
+  "series_id": {
+   "type": "string",
+   "minLength": 1
+  },
+  "period": {
+   "type": "string",
+   "format": "date",
+   "description": "local business date"
+  },
+  "event_at": {
+   "type": "string",
+   "format": "date-time",
+   "description": "ISO 8601 with an explicit zone"
+  },
+  "available_at": {
+   "type": "string",
+   "format": "date-time",
+   "description": "when the source published this revision; never before event_at"
+  },
+  "revision": {
+   "type": [
+    "integer",
+    "string"
+   ],
+   "description": "integer from 1; the highest visible one wins"
+  },
+  "target": {
+   "type": [
+    "number",
+    "string"
+   ],
+   "description": "non-negative number, or DELETE to retract the period"
+  },
+  "unit": {
+   "type": "string"
+  },
+  "censored": {
+   "type": [
+    "boolean",
+    "string"
+   ],
+   "description": "true when the site sold out: demand was at least this"
+  },
+  "source": {
+   "type": "string"
+  }
+ },
+ "required": [
+  "event_id",
+  "series_id",
+  "period",
+  "event_at",
+  "available_at",
+  "revision",
+  "target",
+  "unit",
+  "censored",
+  "source"
+ ]
+}
