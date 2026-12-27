@@ -1,0 +1,19 @@
+# Smoke profile (§3). All data is SYNTHETIC.
+profile: smoke
+seed: 42
+days: 420
+start: 2025-03-03
+# The workspace clock starts here; days after it are hidden future for simulated decisions.
+sim_start_day: 389
+forecast:
+  horizon_days: 7
+  backtest_origins: 6
+  models: [seasonal_naive, gbt_quantile]
+# Illustrative simulation costs in minor currency units per portion (not real prices).
+costs:
+  shortage: 600
+  excess: 250
+limits:
+  worker_threads: 2
+  max_upload_mib: 25
+  max_upload_rows: 250000
