@@ -1,0 +1,52 @@
+# Secrets and local configuration (.env.example is the only environment file to commit)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*credentials*.json
+.claude/settings.local.json
+
+# Runtime data: raw files, signing keys, demo passwords, model bundles, backups, logs
+/data/
+/artifacts/
+/mlruns/
+*.log
+*.pid
+*.dump
+
+# Personal notes, kept on the owner's machine
+/docs/INTERVIEW.md
+/docs/RESUME.md
+
+# Python
+.venv/
+venv/
+.tools/
+__pycache__/
+*.py[cod]
+*.egg-info/
+/build/
+/dist/
+.pytest_cache/
+.hypothesis/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# Web client
+node_modules/
+apps/web/dist/
+apps/web/test-results/
+apps/web/playwright-report/
+*.tsbuildinfo
+
+# Editors and operating systems
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+Desktop.ini
