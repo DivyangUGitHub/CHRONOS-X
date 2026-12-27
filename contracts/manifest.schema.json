@@ -1,0 +1,50 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "Signed model bundle manifest",
+ "type": "object",
+ "description": "manifest.sig is an Ed25519 signature over the exact bytes of manifest.json",
+ "required": [
+  "format",
+  "feature_version",
+  "members",
+  "provenance",
+  "files"
+ ],
+ "properties": {
+  "format": {
+   "type": [
+    "integer",
+    "string"
+   ]
+  },
+  "feature_version": {
+   "type": "string"
+  },
+  "members": {
+   "type": "object",
+   "additionalProperties": {
+    "type": "object",
+    "required": [
+     "slot",
+     "model",
+     "state",
+     "seed",
+     "max_lead",
+     "start",
+     "last",
+     "exog"
+    ]
+   }
+  },
+  "provenance": {
+   "type": "object"
+  },
+  "files": {
+   "type": "object",
+   "additionalProperties": {
+    "type": "string",
+    "pattern": "^[0-9a-f]{64}$"
+   }
+  }
+ }
+}
