@@ -1,0 +1,15 @@
+*
+!pyproject.toml
+!uv.lock
+!README.md
+!alembic.ini
+!src
+!migrations
+!configs
+!apps/web
+apps/web/node_modules
+apps/web/dist
+apps/web/test-results
+apps/web/playwright-report
+**/__pycache__
+**/.env*
