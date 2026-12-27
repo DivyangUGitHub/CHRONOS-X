@@ -1,0 +1,32 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "Import files",
+ "description": "CSV (UTF-8, header row, columns in this order) or Parquet with the same names. The workspace comes from the session, never from the file.",
+ "observations": {
+  "columns": [
+   "event_id",
+   "series_id",
+   "period",
+   "event_at",
+   "available_at",
+   "revision",
+   "target",
+   "unit",
+   "censored",
+   "source"
+  ],
+  "row": {
+   "$ref": "event.schema.json"
+  }
+ },
+ "covariates": {
+  "columns": [
+   "series_id",
+   "name",
+   "target_date",
+   "value",
+   "issued_at"
+  ],
+  "note": "one row per published value; issued_at decides which forecast may use it"
+ }
+}
