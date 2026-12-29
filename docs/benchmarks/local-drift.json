@@ -1,0 +1,220 @@
+{
+ "label": "SYNTHETIC data with a known change",
+ "profile": "local",
+ "protocol_digest": "5a9ce06314b3f4d470966ca934c84a971ce1780800515a18143cc50bd547ab9a",
+ "models": {
+  "trees": "lightgbm",
+  "neural": "lstm"
+ },
+ "tenants": {
+  "meridian": {
+   "role": "changes level",
+   "change": "2025-09-14",
+   "alarms": [
+    {
+     "detector": "page_hinkley",
+     "period": "2025-09-19",
+     "statistic": 2.7492,
+     "threshold": 2.4576
+    }
+   ],
+   "persistent_since": "2025-09-20",
+   "threshold": 2.4576,
+   "tested_days": 123,
+   "false_alarms": 0,
+   "detection_delay_days": 5,
+   "missed": false
+  },
+  "lakeside": {
+   "role": "stable control",
+   "change": null,
+   "alarms": [],
+   "persistent_since": null,
+   "threshold": 2.2624,
+   "tested_days": 123,
+   "false_alarms": 0,
+   "detection_delay_days": null,
+   "missed": false
+  }
+ },
+ "strategies": [
+  {
+   "tenant": "meridian",
+   "strategy": "never updated",
+   "series": 12,
+   "updates": 0,
+   "before_change": {
+    "lead_1": 0.3813,
+    "lead_7": 0.3846
+   },
+   "after_change": {
+    "lead_1": 0.7367,
+    "lead_7": 0.7608
+   },
+   "recovery_days": null,
+   "past_regime_loss": 0.4734,
+   "forgetting": 0.0,
+   "first_fit_seconds": 59.9,
+   "update_seconds": 0.0
+  },
+  {
+   "tenant": "meridian",
+   "strategy": "monthly refit",
+   "series": 12,
+   "updates": 6,
+   "before_change": {
+    "lead_1": 0.3802,
+    "lead_7": 0.3848
+   },
+   "after_change": {
+    "lead_1": 0.6377,
+    "lead_7": 0.6797
+   },
+   "recovery_days": null,
+   "past_regime_loss": 0.4709,
+   "forgetting": -0.0025,
+   "first_fit_seconds": 73.3,
+   "update_seconds": 641.5
+  },
+  {
+   "tenant": "meridian",
+   "strategy": "refit on alarm, all data",
+   "series": 12,
+   "updates": 4,
+   "before_change": {
+    "lead_1": 0.3813,
+    "lead_7": 0.3846
+   },
+   "after_change": {
+    "lead_1": 0.6456,
+    "lead_7": 0.6815
+   },
+   "recovery_days": null,
+   "past_regime_loss": 0.4713,
+   "forgetting": -0.0021,
+   "first_fit_seconds": 79.6,
+   "update_seconds": 5831.0
+  },
+  {
+   "tenant": "meridian",
+   "strategy": "refit on alarm, last 120 days",
+   "series": 12,
+   "updates": 4,
+   "before_change": {
+    "lead_1": 0.3813,
+    "lead_7": 0.3846
+   },
+   "after_change": {
+    "lead_1": 0.677,
+    "lead_7": 0.7058
+   },
+   "recovery_days": null,
+   "past_regime_loss": 0.6536,
+   "forgetting": 0.1803,
+   "first_fit_seconds": 133.6,
+   "update_seconds": 629.3
+  },
+  {
+   "tenant": "meridian",
+   "strategy": "neural, never updated",
+   "series": 2,
+   "updates": 0,
+   "before_change": {
+    "lead_1": 0.4014,
+    "lead_7": 0.3935
+   },
+   "after_change": {
+    "lead_1": 0.8198,
+    "lead_7": 0.85
+   },
+   "recovery_days": null,
+   "past_regime_loss": 0.4172,
+   "forgetting": 0.0,
+   "first_fit_seconds": 114.1,
+   "update_seconds": 0.0
+  },
+  {
+   "tenant": "meridian",
+   "strategy": "neural, replay on alarm",
+   "series": 2,
+   "updates": 4,
+   "before_change": {
+    "lead_1": 0.4014,
+    "lead_7": 0.3935
+   },
+   "after_change": {
+    "lead_1": 0.6207,
+    "lead_7": 0.6576
+   },
+   "recovery_days": 73,
+   "past_regime_loss": 0.4217,
+   "forgetting": 0.0045,
+   "first_fit_seconds": 86.6,
+   "update_seconds": 4.5
+  },
+  {
+   "tenant": "lakeside",
+   "strategy": "never updated",
+   "series": 12,
+   "updates": 0,
+   "before_change": {
+    "lead_1": 0.3815,
+    "lead_7": 0.3908
+   },
+   "after_change": null,
+   "recovery_days": null,
+   "past_regime_loss": 0.4461,
+   "forgetting": 0.0,
+   "first_fit_seconds": 87.9,
+   "update_seconds": 0.0
+  },
+  {
+   "tenant": "lakeside",
+   "strategy": "monthly refit",
+   "series": 12,
+   "updates": 6,
+   "before_change": {
+    "lead_1": 0.3791,
+    "lead_7": 0.3879
+   },
+   "after_change": null,
+   "recovery_days": null,
+   "past_regime_loss": 0.4473,
+   "forgetting": 0.0012,
+   "first_fit_seconds": 74.9,
+   "update_seconds": 488.5
+  },
+  {
+   "tenant": "lakeside",
+   "strategy": "neural, never updated",
+   "series": 2,
+   "updates": 0,
+   "before_change": {
+    "lead_1": 0.3555,
+    "lead_7": 0.3669
+   },
+   "after_change": null,
+   "recovery_days": null,
+   "past_regime_loss": 0.4669,
+   "forgetting": 0.0,
+   "first_fit_seconds": 47.8,
+   "update_seconds": 0.0
+  }
+ ],
+ "wall_seconds": 2338.3,
+ "environment": {
+  "python": "3.12.7",
+  "machine": "AMD64",
+  "cpus": 12,
+  "source": "b6bfe06b730e26a5cdbe703c0110569f17a3ed4b893e346edab6a6e7cec58990",
+  "packages": {
+   "numpy": "2.5.5",
+   "scikit-learn": "1.10.0",
+   "lightgbm": "4.7.0",
+   "xgboost": "3.5.0",
+   "statsmodels": "0.15.0",
+   "torch": "2.16.0+cpu",
+   "ortools": "9.15.6755"
+  }
+ }
+}
