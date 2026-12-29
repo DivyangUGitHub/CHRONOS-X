@@ -19,7 +19,7 @@ and notices when its own model goes stale.
 
 <a href="docs/demo/chronos-x-tour.mp4"><img src="docs/demo/chronos-x-tour.gif" width="860" alt="Short preview of the tour: the sign-in page, a forecast with its range, and the recommended quantity moving with the costs"></a>
 
-**[Watch the full tour](docs/demo/chronos-x-tour.mp4)** · 2 min 32 s, captions on screen, no sound
+**[Watch the full tour](docs/demo/chronos-x-tour.mp4)** · 2 min 28 s, captions on screen, no sound
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/desktop-dark-forecast.png">
@@ -145,7 +145,7 @@ PostgreSQL, so a crash or a page refresh loses nothing. Details are in the [arch
 | Optimisation | OR-Tools CP-SAT |
 | Backend | FastAPI, SQLAlchemy 2, Alembic, PostgreSQL 17 |
 | Data | Polars, DuckDB, PyArrow, optional Redpanda |
-| Frontend | React 19, TypeScript, Vite, ECharts, three.js, TanStack Query, Inter Tight, Pinyon Script and Julius Sans One (SIL OFL) |
+| Frontend | React 19, TypeScript, Vite, ECharts, three.js, TanStack Query, Open Sauce One and Peace Sans (SIL OFL) |
 | Quality | pytest, Hypothesis, mypy, Ruff, Vitest, Playwright, axe |
 | Operations | Docker Compose, Prometheus, Grafana, Jaeger, MLflow |
 
