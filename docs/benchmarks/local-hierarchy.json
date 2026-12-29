@@ -1,0 +1,187 @@
+{
+ "label": "SYNTHETIC data, scored against hidden demand",
+ "profile": "local",
+ "protocol_digest": "5a9ce06314b3f4d470966ca934c84a971ce1780800515a18143cc50bd547ab9a",
+ "model": "lightgbm",
+ "horizon": 7,
+ "tenants": {
+  "meridian": {
+   "nodes": 16,
+   "origins": 25,
+   "error_rows": 51,
+   "independent_total_disagrees_by": 0.0289,
+   "table": [
+    {
+     "level": "total",
+     "method": "independent",
+     "mase": 2.3014,
+     "vs_bottom_up": [
+      -0.3556,
+      -0.2004
+     ]
+    },
+    {
+     "level": "total",
+     "method": "bottom_up",
+     "mase": 2.5772,
+     "vs_bottom_up": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "level": "total",
+     "method": "mint",
+     "mase": 2.3423,
+     "vs_bottom_up": [
+      -0.2858,
+      -0.1827
+     ]
+    },
+    {
+     "level": "region",
+     "method": "independent",
+     "mase": 1.4187,
+     "vs_bottom_up": [
+      -0.2743,
+      -0.1611
+     ]
+    },
+    {
+     "level": "region",
+     "method": "bottom_up",
+     "mase": 1.6379,
+     "vs_bottom_up": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "level": "region",
+     "method": "mint",
+     "mase": 1.5021,
+     "vs_bottom_up": [
+      -0.169,
+      -0.101
+     ]
+    },
+    {
+     "level": "hotel",
+     "method": "independent",
+     "mase": 1.1899,
+     "vs_bottom_up": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "level": "hotel",
+     "method": "bottom_up",
+     "mase": 1.1899,
+     "vs_bottom_up": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "level": "hotel",
+     "method": "mint",
+     "mase": 1.1399,
+     "vs_bottom_up": [
+      -0.0638,
+      -0.0359
+     ]
+    }
+   ]
+  },
+  "lakeside": {
+   "nodes": 16,
+   "origins": 25,
+   "error_rows": 47,
+   "independent_total_disagrees_by": 0.0263,
+   "table": [
+    {
+     "level": "total",
+     "method": "independent",
+     "mase": 0.7765,
+     "vs_bottom_up": [
+      0.0313,
+      0.1467
+     ]
+    },
+    {
+     "level": "total",
+     "method": "bottom_up",
+     "mase": 0.692,
+     "vs_bottom_up": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "level": "total",
+     "method": "mint",
+     "mase": 0.7081,
+     "vs_bottom_up": [
+      -0.005,
+      0.0382
+     ]
+    },
+    {
+     "level": "region",
+     "method": "independent",
+     "mase": 0.7292,
+     "vs_bottom_up": [
+      -0.0019,
+      0.0404
+     ]
+    },
+    {
+     "level": "region",
+     "method": "bottom_up",
+     "mase": 0.7103,
+     "vs_bottom_up": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "level": "region",
+     "method": "mint",
+     "mase": 0.7153,
+     "vs_bottom_up": [
+      -0.0084,
+      0.018
+     ]
+    },
+    {
+     "level": "hotel",
+     "method": "independent",
+     "mase": 0.7416,
+     "vs_bottom_up": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "level": "hotel",
+     "method": "bottom_up",
+     "mase": 0.7416,
+     "vs_bottom_up": [
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "level": "hotel",
+     "method": "mint",
+     "mase": 0.7473,
+     "vs_bottom_up": [
+      0.0005,
+      0.0113
+     ]
+    }
+   ]
+  }
+ }
+}
