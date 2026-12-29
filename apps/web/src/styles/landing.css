@@ -1,0 +1,514 @@
+/* ---------- signed out: what the product does, with the sign-in form in the first view ---------- */
+.landing {
+  max-width: none;
+  padding: 0;
+  overflow-x: clip; /* the tilted line is wider than the page */
+  --gutter: clamp(var(--s4), 4vw, var(--s7));
+}
+.landing section {
+  scroll-margin-top: 90px;
+}
+.landing > section {
+  padding: clamp(var(--s7), 8vw, 120px) var(--gutter) 0;
+}
+.landing h2 {
+  font-size: clamp(1.875rem, 4.2vw, 3.75rem);
+  line-height: 1.02;
+}
+/* a floating bar of glass */
+.landing > header {
+  position: sticky;
+  top: 14px;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
+  width: min(1080px, 100% - 2 * var(--s3));
+  margin: 14px auto 0;
+  padding: 9px 9px 9px 24px;
+  border-radius: 99px;
+  /* denser than other glass: bright letters run behind it */
+  background: var(--glass), color-mix(in srgb, var(--paper) 55%, transparent);
+}
+.landing > header .brand {
+  padding: 0;
+  margin-right: auto;
+}
+.landing > header nav a {
+  display: inline-block;
+  padding: 10px 14px;
+  border-radius: 99px;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--ink);
+  text-decoration: none;
+  transition: background var(--dur);
+}
+.landing > header nav a:hover {
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+}
+.motion-toggle {
+  display: none;
+}
+
+.landing > .masthead {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(320px, 4fr);
+  gap: var(--s6) var(--gutter);
+  align-items: end;
+  min-height: min(100svh, 980px);
+  margin-top: -76px; /* the sky starts behind the bar */
+  padding-block: 130px clamp(var(--s6), 6vw, 88px);
+  /* the same sky without WebGL */
+  background:
+    linear-gradient(transparent 72%, var(--paper)),
+    radial-gradient(circle at 66% 30%, var(--sun) 0 11vw, transparent calc(11vw + 1px)),
+    radial-gradient(circle at 66% 30%, var(--peach), transparent 55%),
+    linear-gradient(120deg, var(--sky), var(--peach) 60%, var(--sky));
+}
+.orrery {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  animation: light 900ms ease-out backwards;
+}
+.orrery canvas {
+  display: block;
+}
+.masthead h1 {
+  font-size: clamp(3rem, 10.4vw, 11rem);
+  line-height: 0.88;
+}
+.masthead h1 > span {
+  display: block;
+}
+.masthead .is-forecast {
+  color: var(--forecast);
+}
+.masthead .is-decision {
+  color: var(--decision);
+}
+.masthead-copy > p {
+  margin-top: var(--s5);
+  max-width: 48ch;
+  font-size: 1.0625rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+.login-form {
+  display: grid;
+  gap: var(--s4);
+  padding: 28px;
+  border-radius: 32px;
+  scroll-margin-top: 90px;
+}
+.login-form h2 {
+  font-size: 1.625rem;
+}
+.login-form input {
+  width: 100%;
+  padding-inline: 18px;
+  border-radius: 99px;
+}
+.login-form input,
+.login-form .btn {
+  min-height: 50px;
+}
+
+/* ---------- running lines ---------- */
+.marquee {
+  overflow: hidden;
+}
+.marquee > div {
+  display: flex;
+  width: max-content;
+}
+.marquee p {
+  display: flex;
+  max-width: none;
+  white-space: nowrap;
+}
+.verbs {
+  position: relative;
+  margin: var(--s5) -2vw 0;
+  rotate: -1.4deg;
+  color: #fffdfa;
+  background: #2f4bd6;
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.4),
+    0 30px 50px -30px #2f4bd6;
+}
+.verbs p {
+  padding-block: var(--s3);
+  font: 400 clamp(2rem, 4.6vw, 3.75rem) / 1.15 var(--font-display);
+}
+.verbs span::after {
+  content: "";
+  display: inline-block;
+  width: 0.42em;
+  height: 0.42em;
+  margin: 0 0.45em 0.12em;
+  border-radius: 50%;
+  background: var(--sun);
+}
+.verbs span:nth-child(even) {
+  color: #ffd2ab;
+}
+.models .names {
+  margin: var(--s6) calc(-1 * var(--gutter)) 0;
+  padding-block: var(--s4) var(--s5);
+  mask: linear-gradient(90deg, transparent, #000 8% 92%, transparent);
+}
+.names span {
+  margin-right: var(--s3);
+  padding: 14px 24px;
+  border-radius: 99px;
+  font-size: 1.0625rem;
+  font-weight: 600;
+  background: var(--glass);
+  border: 1px solid var(--glass-edge);
+  box-shadow: var(--shadow);
+}
+.models > p {
+  margin-top: var(--s4);
+  color: var(--ink-2);
+}
+
+/* ---------- the evening, told by the scroll ---------- */
+.evening-section {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+  gap: var(--s6) var(--gutter);
+  align-items: center;
+  overflow-x: clip;
+  perspective: 1400px;
+}
+.evening-section > div p {
+  margin-top: var(--s5);
+  color: var(--ink-2);
+}
+.evening {
+  margin: 0;
+  padding: clamp(var(--s4), 3vw, var(--s6));
+  border-radius: 36px;
+  background:
+    radial-gradient(circle, color-mix(in srgb, var(--ink) 16%, transparent) 1px, transparent 1.5px) 0 0 / 22px
+      22px,
+    var(--glass);
+}
+.evening svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.evening text {
+  font: 600 14px var(--font-sans);
+  fill: var(--ink-3);
+}
+.evening .choice {
+  font: 400 22px var(--font-display);
+  fill: var(--decision);
+}
+.evening figcaption {
+  margin-top: var(--s4);
+  font-size: var(--text-xs);
+  color: var(--ink-3);
+}
+
+/* ---------- engines ---------- */
+.engines {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--s4);
+  margin: var(--s6) 0 0;
+  padding: 0;
+}
+.engines li {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: 28px;
+  border-radius: 32px;
+}
+.engines li::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  opacity: 0;
+  background: radial-gradient(
+    260px circle at var(--x, 50%) var(--y, 0),
+    color-mix(in srgb, var(--peach) 90%, transparent),
+    transparent
+  );
+  transition: opacity 260ms;
+}
+.engines li:hover::before {
+  opacity: 1;
+}
+.engines svg {
+  display: block;
+  width: 100%;
+  margin-bottom: var(--s5);
+  fill: none;
+  stroke-width: 6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.engines h3 {
+  font: 400 clamp(1.875rem, 3.2vw, 2.75rem) / 1 var(--font-display);
+  margin-bottom: var(--s3);
+}
+.engines strong {
+  display: block;
+  font-size: 1.0625rem;
+  margin-bottom: var(--s2);
+}
+.engines p {
+  color: var(--ink-2);
+}
+
+/* ---------- footer: one blue sheet, the name cut off by its edge ---------- */
+.site-foot {
+  position: relative;
+  overflow: hidden;
+  container-type: inline-size;
+  margin: clamp(var(--s7), 8vw, 120px) 8px 8px;
+  border-radius: 36px;
+  color: #fffdfa;
+  background:
+    radial-gradient(60% 70% at 88% 0, rgb(140 165 255 / 0.55), transparent), linear-gradient(#3a57e4, #2440c2);
+  --focus: #ffd2ab;
+}
+.site-foot-cols {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
+  gap: var(--s6) var(--s5);
+  padding: clamp(var(--s5), 5vw, 72px) var(--gutter) var(--s6);
+}
+.site-foot .pill {
+  display: inline-block;
+  padding: 4px 14px;
+  border-radius: 99px;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  background: #f5f0e8;
+  color: #171a33;
+}
+.site-foot-cols p {
+  margin: var(--s4) 0;
+  font: 400 clamp(1.25rem, 2vw, 1.75rem) / 1.2 var(--font-display);
+}
+.site-foot a {
+  display: inline-block;
+  padding-block: 4px;
+  font-weight: 700;
+  color: inherit;
+  text-decoration: underline wavy 1.5px;
+  text-underline-offset: 7px;
+}
+.site-foot small {
+  display: block;
+  max-width: 34ch;
+  margin-top: var(--s4);
+  font-size: var(--text-xs);
+}
+.site-foot-mark {
+  position: relative;
+}
+.site-foot-mark p {
+  max-width: none;
+  margin: 0 0 -0.2em;
+  text-align: center;
+  white-space: nowrap;
+  font: 400 17cqw / 1 var(--font-display);
+  letter-spacing: -0.03em;
+  color: #f5f0e8;
+}
+.sticker {
+  position: absolute;
+  width: clamp(54px, 10cqw, 150px);
+  overflow: visible;
+  filter: drop-shadow(0 6px 10px rgb(10 16 70 / 0.35));
+  rotate: var(--lean);
+}
+.sticker.sun {
+  left: 53%;
+  top: -42%;
+  --lean: 8deg;
+}
+.sticker.clock {
+  left: 22%;
+  top: -34%;
+  --lean: -10deg;
+}
+.sticker.range {
+  left: 5%;
+  top: 28%;
+  --lean: -8deg;
+}
+.sticker.done {
+  right: 5%;
+  top: -10%;
+  --lean: 12deg;
+}
+
+@keyframes draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+@keyframes unfold {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+}
+@keyframes light {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes settle {
+  from {
+    transform: rotateY(-22deg) rotateX(12deg) translateZ(-120px);
+  }
+}
+@keyframes stand {
+  from {
+    opacity: 0.2;
+    transform: translateY(70px) scale(0.94);
+  }
+}
+@keyframes travel {
+  to {
+    transform: translateX(-50%);
+  }
+}
+@keyframes stick {
+  from {
+    opacity: 0;
+    transform: translateY(-60px) scale(1.5) rotate(20deg);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html:has(.landing) {
+    scroll-behavior: smooth;
+  }
+  .motion-toggle {
+    display: inline-flex;
+  }
+  .masthead h1 > span {
+    animation: rise 800ms var(--ease) backwards;
+  }
+  .masthead h1 > :nth-child(2) {
+    animation-delay: 110ms;
+  }
+  .masthead h1 > :nth-child(3) {
+    animation-delay: 220ms;
+  }
+  .login-form {
+    animation: rise 700ms 300ms var(--ease) backwards;
+  }
+  .marquee > div {
+    animation: travel 36s linear infinite;
+  }
+  .names > div {
+    animation-duration: 70s;
+    animation-direction: reverse;
+  }
+  .paused .marquee > div {
+    animation-play-state: paused;
+  }
+  .sticker {
+    transition: scale 300ms var(--ease);
+  }
+  .sticker:hover {
+    scale: 1.14;
+  }
+  /* Told in the order it happens: reports arrive, the range opens, a quantity is chosen. Where the
+     browser supports it, the story follows the scroll; elsewhere the finished picture is shown. */
+  @supports (animation-timeline: view()) {
+    .evening {
+      animation: settle linear both;
+      animation-timeline: view();
+      animation-range: entry 10% cover 45%;
+    }
+    .engines li {
+      animation: stand linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 80%;
+    }
+    .engines li:nth-child(2) {
+      animation-range: entry 10% entry 95%;
+    }
+    .engines li:nth-child(3) {
+      animation-range: entry 20% entry 110%;
+    }
+    .sticker {
+      animation: stick linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 45%;
+    }
+    .evening .past {
+      stroke-dasharray: 1;
+      animation: draw linear both;
+      animation-timeline: view();
+      animation-range: entry 40% cover 35%;
+    }
+    .evening .future {
+      animation: unfold linear both;
+      animation-timeline: view();
+      animation-range: entry 90% cover 45%;
+    }
+    .evening .chosen {
+      animation: light linear both;
+      animation-timeline: view();
+      animation-range: cover 40% cover 50%;
+    }
+  }
+}
+@media (max-width: 960px) {
+  .landing > .masthead,
+  .evening-section {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .landing > .masthead {
+    min-height: 0;
+    padding-top: 190px;
+    background:
+      linear-gradient(transparent 60%, var(--paper)),
+      radial-gradient(circle at 84% 130px, var(--sun) 0 70px, transparent 71px),
+      linear-gradient(150deg, var(--sky), var(--peach) 45%, var(--sky));
+  }
+  .masthead h1 {
+    font-size: clamp(2.75rem, 15vw, 8rem);
+  }
+  .engines {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .landing > header nav {
+    display: none;
+  }
+}
+@media (max-width: 600px) {
+  .landing > header {
+    padding-left: 18px;
+  }
+  .landing > header .brand {
+    font-size: 1.0625rem;
+  }
+  .landing > header .btn {
+    padding-inline: 14px;
+  }
+  .evening text {
+    font-size: 22px;
+  }
+  .evening .choice {
+    font-size: 32px;
+  }
+}
