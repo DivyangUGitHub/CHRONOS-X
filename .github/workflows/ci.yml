@@ -1,0 +1,47 @@
+# Actions are pinned to commit SHAs (tag in the comment). Not executed on GitHub yet: nothing was pushed.
+name: ci
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with: { persist-credentials: false }
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: apps/web/package-lock.json
+      # Same entry points as a local clone. Credentials are generated on the runner and discarded.
+      - run: bash scripts/setup.sh
+      - run: docker compose --profile streaming up -d --wait redpanda
+      - run: bash scripts/test.sh
+      - run: npx playwright install --with-deps chromium
+        working-directory: apps/web
+      - run: bash scripts/e2e.sh
+      - if: failure()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: playwright
+          path: apps/web/test-results
+          retention-days: 7
+  image:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with: { persist-credentials: false }
+      - run: docker build -f infra/Dockerfile -t chronos-x:ci .
+      - run: >-
+          docker run --rm -v /var/run/docker.sock:/var/run/docker.sock -v "$PWD/infra:/infra:ro"
+          aquasec/trivy:0.77.0 image --severity HIGH,CRITICAL --ignore-unfixed --exit-code 1
+          --ignorefile /infra/trivyignore chronos-x:ci
