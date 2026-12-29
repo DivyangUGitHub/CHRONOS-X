@@ -6,7 +6,7 @@ import { SiteFooter } from "../components/SiteFooter";
 import { MODEL_NAMES } from "../lib/models";
 
 // WebGL is loaded only on this page. It is decoration, so a failed download must not take the sign-in form with it.
-const Orrery = lazy(() => import("../components/Orrery").catch(() => ({ default: () => null })));
+const Orrery = lazy(() => import("../components/Orrery").catch(() => ({ default: () => <></> })));
 
 /** Explains the product in one picture. The shapes are drawn by hand and carry no data. */
 function EveningDiagram() {
